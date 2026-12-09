@@ -4,5 +4,12 @@ resource "aws_vpc_endpoint_service_private_dns_verification" "vpc_endpoint_servi
   service_id            = each.value.service_id
   region                = each.value.region
   wait_for_verification = each.value.wait_for_verification
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
